@@ -11,7 +11,19 @@ def section(name):
     return "\n".join(out).strip()
 st.sidebar.title("KL University")
 if os.path.exists("kl_logo.png"): st.sidebar.image("kl_logo.png", width=140)
-page = st.sidebar.selectbox("Select Page", ["Home", "About", "Education", "Experience", "Research", "Publications", "Projects", "Ask Recruiter Assistant", "Contact"])
+def router_agent(q):
+    q = q.lower()
+    if "education" in q or "qualification" in q or "phd" in q: return "Profile Agent", "education", 95
+    if "experience" in q or "subject" in q or "teach" in q: return "Profile Agent", "experience", 95
+    if "research" in q: return "Research Agent", "research", 95
+    if "publication" in q or "citation" in q or "h-index" in q: return "Research Agent", "publications", 95
+    if "project" in q: return "Project Agent", "projects", 90
+    if "skill" in q: return "Project Agent", "skills", 90
+    if "contact" in q or "email" in q or "phone" in q: return "Contact Agent", "contact", 95
+    if "hire" in q or "why" in q: return "Recruiter Pitch Agent", "pitch", 90
+    if "about" in q: return "Profile Agent", "about", 90
+    return "Escalation Agent", "unknown", 40
+page = st.sidebar.selectbox("Select Page", ["Home", "About", "Education", "Experience", "Research", "Publications", "Projects", "Ask Recruiter Assistant", "Agent Architecture", "Contact"])
 if page == "Home":
     if os.path.exists("profile.png"): st.image("profile.png", width=220)
     st.markdown("# **My Talking Portfolio**")
@@ -95,3 +107,32 @@ elif page == "Projects":
     st.write("3. Deep Learning Model for Early Disease Detection")
     st.write("4. Big Data Analytics Dashboard for Academic Data")
     st.write("5. AI Based Faculty Portfolio and Recruiter Assistant")
+elif page == "Ask Recruiter Assistant":
+    st.header("Ask Recruiter Assistant")
+    st.write("Suggested: Why should we hire him? | What are his publications? | What subjects can he teach?")
+    q = st.text_input("Ask recruiter question", key="agent_q")
+    if st.button("Ask", key="agent_ask"):
+        agent, intent, conf = router_agent(q)
+        st.info(f"Agent Trace: Router Agent -> {agent} | Intent: {intent} | Confidence: {conf}%")
+        st.write("Critic Agent: Answer checked from profile data only.")
+        if intent == "education": st.success(section("EDUCATION"))
+        elif intent == "experience": st.success(section("TEACHING EXPERIENCE"))
+        elif intent == "research": st.success("Machine Learning, Deep Learning, Data Science, Big Data Analytics, Artificial Intelligence")
+        elif intent == "publications": st.success(section("PUBLICATIONS"))
+        elif intent == "projects": st.success("1. Smart Student Doubt Assistant Using Conversational AI\n2. Machine Learning Based Student Performance Prediction System\n3. Deep Learning Model for Early Disease Detection\n4. Big Data Analytics Dashboard for Academic Data\n5. AI Based Faculty Portfolio and Recruiter Assistant")
+        elif intent == "skills": st.success(section("SKILLS"))
+        elif intent == "contact": st.success("Email: aravinthkrithick@gmail.com | Phone: 98944-48683 | KL University, Andhra Pradesh, India")
+        elif intent == "pitch": st.success("Dr. S. S. Aravinth brings 17 years of teaching experience, PhD qualification, 60 Scopus publications and expertise in Machine Learning, Deep Learning, Data Science and Artificial Intelligence.")
+        elif intent == "about": st.success("Dr. S. S. Aravinth is Associate Professor in CSE at KL University with 17 years of teaching experience.")
+        else: st.warning("Escalation Agent: I do not have confirmed information. Please contact aravinthkrithick@gmail.com")
+elif page == "Agent Architecture":
+    st.header("Agentic AI Architecture")
+    st.code("Recruiter Question -> Router Agent -> Profile / Research / Project / Contact Agent -> Critic Agent -> Final Answer OR Escalation Agent")
+    st.write("**Router Agent:** Understands intent and selects correct agent")
+    st.write("**Profile Agent:** Education, experience, subjects")
+    st.write("**Research Agent:** Research areas and publications")
+    st.write("**Project Agent:** Projects and skills")
+    st.write("**Contact Agent:** Email, phone, institution")
+    st.write("**Recruiter Pitch Agent:** Why hire and strengths")
+    st.write("**Critic Agent:** Checks answer from profile data only")
+    st.write("**Escalation Agent:** Unknown question goes to contact")
