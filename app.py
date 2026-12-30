@@ -11,6 +11,28 @@ def section(name):
     return "\n".join(out).strip()
 st.sidebar.title("KL University")
 if os.path.exists("kl_logo.png"): st.sidebar.image("kl_logo.png", width=140)
+def make_pdf(text):
+    lines = []
+    for l in text.splitlines():
+        lines.append(l[:110])
+    content = "BT /F1 10 Tf 40 800 Td 14 TL "
+    for l in lines[:52]:
+        t = l.replace("\\", "").replace("(", "").replace(")", "")
+        content += f"({t}) Tj T* "
+    content += "ET"
+    objs = []
+    objs.append("<< /Type /Catalog /Pages 2 0 R >>")
+    objs.append("<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
+    objs.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>")
+    objs.append(f"<< /Length {len(content)} >>\nstream\n{content}\nendstream")
+    objs.append("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    pdf = "%PDF-1.4\n"; offsets = []
+    for i, o in enumerate(objs, 1):
+        offsets.append(len(pdf)); pdf += f"{i} 0 obj\n{o}\nendobj\n"
+    xref = len(pdf); pdf += f"xref\n0 {len(objs)+1}\n0000000000 65535 f \n"
+    for off in offsets: pdf += f"{off:010d} 00000 n \n"
+    pdf += f"trailer << /Size {len(objs)+1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF"
+    return pdf.encode()
 def router_agent(q):
     q = q.lower()
     if "education" in q or "qualification" in q or "phd" in q: return "Profile Agent", "education", 95
@@ -18,13 +40,16 @@ def router_agent(q):
     if "experience" in q: return "Profile Agent", "experience", 95
     if "research" in q: return "Research Agent", "research", 95
     if "publication" in q or "citation" in q or "h-index" in q: return "Research Agent", "publications", 95
+    if "award" in q: return "Profile Agent", "awards", 95
+    if "position" in q: return "Profile Agent", "positions", 95
+    if "certification" in q: return "Profile Agent", "certifications", 95
     if "project" in q: return "Project Agent", "projects", 90
     if "skill" in q: return "Project Agent", "skills", 90
     if "contact" in q or "email" in q or "phone" in q: return "Contact Agent", "contact", 95
     if "hire" in q or "why" in q: return "Recruiter Pitch Agent", "pitch", 90
     if "about" in q: return "Profile Agent", "about", 90
     return "Escalation Agent", "unknown", 40
-page = st.sidebar.selectbox("Select Page", ["Home", "About", "Education", "Experience", "Research", "Publications", "Projects", "Ask Recruiter Assistant", "Agent Architecture", "Contact"])
+page = st.sidebar.selectbox("Select Page", ["Home", "About", "Education", "Experience", "Research", "Publications", "Awards", "Positions Held", "Certifications", "Projects", "Ask Recruiter Assistant", "Agent Architecture", "Contact"])
 if page == "Home":
     if os.path.exists("profile.png"): st.image("profile.png", width=220)
     st.markdown("# **My Talking Portfolio**")
@@ -100,7 +125,7 @@ elif page == "Contact":
     st.write("**Location:** Andhra Pradesh, India")
     st.write("**Email:** aravinthkrithick@gmail.com")
     st.write("**Phone:** 98944-48683")
-    st.download_button("Download Profile", profile, file_name="Dr_S_S_Aravinth_Profile.txt")
+    st.download_button("Download Profile PDF", make_pdf(profile), file_name="Dr_S_S_Aravinth_Profile.pdf", mime="application/pdf")
 elif page == "Projects":
     st.header("Projects")
     st.write("1. Smart Student Doubt Assistant Using Conversational AI")
@@ -126,6 +151,9 @@ elif page == "Ask Recruiter Assistant":
         elif intent == "contact": st.success("Email: aravinthkrithick@gmail.com | Phone: 98944-48683 | KL University, Andhra Pradesh, India")
         elif intent == "pitch": st.success("Dr. S. S. Aravinth brings 17 years of teaching experience, PhD qualification, 60 Scopus publications and expertise in Machine Learning, Deep Learning, Data Science and Artificial Intelligence.")
         elif intent == "about": st.success("Dr. S. S. Aravinth is Associate Professor in CSE at KL University with 17 years of teaching experience.")
+        elif intent == "awards": st.success("Best Teacher Award 2014-2015, Best Young Engineer Award 2015, Young IT Professional Award 2016, Innovative Professional Award 2017, Teaching Excellence Award 2017, Best Research Paper Award 2019, Samsung PRISM Excellence Award 2022-2023 and 2023-2024")
+        elif intent == "positions": st.success("Head of IIPC, Head of Data Science Research Lab, Deputy Director, Professor Incharge, Head of Data Science Research Group")
+        elif intent == "certifications": st.success("5+ Global Certifications from NASSCOM, LinkedIn, Coursera. Industry Certifications: EMC Cloud, NVIDIA Deep Learning, CISCO Cyber Security, TCS and IBM AI")
         else: st.warning("Escalation Agent: I do not have confirmed information. Please contact aravinthkrithick@gmail.com")
 elif page == "Agent Architecture":
     st.header("Agentic AI Architecture")
@@ -138,3 +166,24 @@ elif page == "Agent Architecture":
     st.write("**Recruiter Pitch Agent:** Why hire and strengths")
     st.write("**Critic Agent:** Checks answer from profile data only")
     st.write("**Escalation Agent:** Unknown question goes to contact")
+elif page == "Awards":
+    st.header("Notable Awards")
+    st.write("- BEST TEACHER AWARD by CET School of Management, Trivandrum, 2014-2015")
+    st.write("- THE BEST YOUNG ENGINEER AWARD 2015 by IEI Salem Local Chapter")
+    st.write("- THE YOUNG IT PROFESSIONAL AWARD 2016 by CSI Udaipur Chapter")
+    st.write("- THE INNOVATIVE PROFESSIONAL AWARD 2017 by Society of Professional Engineers")
+    st.write("- THE TEACHING EXCELLENCE AWARD by Indus Foundation, July 2017")
+    st.write("- THE BEST RESEARCH PAPER AWARD by IJARBEST Journal, April 2019")
+    st.write("- EXCELLENCE AWARD by Samsung PRISM R&D Services, 2022-2023 and 2023-2024")
+elif page == "Positions Held":
+    st.header("Positions Held")
+    for x in ["Head of IIPC (2017-2021)", "Head of Data Science Research Lab (2017-2021)", "Head of Industry Linked Labs (2017-2021)", "Coordinator of Social Media Platform (2017-2021)", "Head of ISR Cell (2017-2021)", "Head of Admission Teams (2015-2017)", "PRO (2010-2011)", "Social Media and Event Manager (2011-2015)", "Head of Big Data and Data Science CoE (2011-2017)", "Head of Students Affairs and Grievances (2017-2020)", "Deputy Director (2022-2023)", "Exam Section Faculty (2022-2023)", "Academic Professor Incharge (2023-2024)", "Professor Incharge (2024-2025)", "Head of Data Science Research Group (2025-2026)", "Professor Incharge for Academic Registration (2026)"]:
+        st.write("- " + x)
+elif page == "Certifications":
+    st.header("Certifications Completed")
+    st.write("- 5+ Global Certifications by NASSCOM Future Skills, LinkedIn and Coursera")
+    st.write("- 5+ Industry Certifications on Recent Technologies")
+    st.write("- Cloud Computing - EMC Corporation")
+    st.write("- Deep Learning - NVIDIA DLI")
+    st.write("- Cyber Security - CISCO")
+    st.write("- AI - TCS and IBM")
