@@ -50,9 +50,19 @@ elif page == "About":
     st.write("His research areas are Machine Learning, Deep Learning, Data Science, Big Data Analytics and Artificial Intelligence. He has 60 Scopus indexed publications, including 15 SCI / SCIE publications, with 566 Google Scholar citations, h-index 12 and i10-index 20.")
     st.write("He develops practical AI learning projects such as Ask Dr. S. S. Aravinth for Conversational AI subject support and My Talking Portfolio with AI Recruiter Assistant.")
 elif page == "Education":
-    st.header("Education"); st.text(section("EDUCATION"))
+    st.header("Education")
+    st.write("- PhD in Information and Communication Engineering, Anna University, Chennai, 2020")
+    st.write("- PhD Specialization: Solving MEP Problem in WSNs")
+    st.write("- M.Tech in Information Technology, Sathyabama University, Chennai, 2010")
+    st.write("- B.Tech in Information Technology, Maharaja Engineering College, Coimbatore, 2007")
 elif page == "Experience":
-    st.header("Experience"); st.text(section("TEACHING EXPERIENCE"))
+    st.header("Experience")
+    st.write("- Total Experience: 17 years")
+    st.write("- Associate Professor, KL University, Andhra Pradesh, 2021 to Present")
+    st.write("- Assistant Professor, Dhirajlal Gandhi College of Technology, Salem, TN, India, 2017 to 2021")
+    st.write("- Assistant Professor, Knowledge Institute of Technology, Salem, TN, India, 2011 to 2017")
+    st.write("- Assistant Professor, Jayalakshmi Institute of Technology, Dharmapuri, TN, India, 2010 to 2011")
+    st.write("- Subjects Handled: Data Science, Machine Learning, Cognitive Computing, Theory of Computation, Design Thinking and Innovation (DTI), Conversational AI and Chatbot Development")
 elif page == "Research":
     st.header("Research Areas")
     st.write("- Machine Learning")
