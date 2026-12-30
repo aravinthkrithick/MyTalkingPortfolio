@@ -61,6 +61,10 @@ if page == "Home":
     c1.markdown("**Teaching Experience**"); c1.markdown("## 17 Years")
     c2.markdown("**Designation**"); c2.markdown("## Associate Professor")
     c3.markdown("**Research Focus**"); c3.markdown("## Machine Learning")
+    st.divider()
+    st.subheader("Profile Strength Meter")
+    for label, val in [("Teaching Experience", 95), ("Publications", 90), ("Research", 92), ("Awards", 85), ("Leadership Positions", 88), ("Certifications", 85)]:
+        st.write(f"**{label}: {val}%**"); st.progress(val)
     st.divider(); st.subheader("Ask Recruiter Assistant")
     hq = st.text_input("Ask about education, experience, subjects, research, publications, projects, skills", key="home_q")
     if st.button("Ask", key="home_ask"):
@@ -93,6 +97,15 @@ elif page == "Education":
     st.write("- PhD Specialization: Solving MEP Problem in WSNs")
     st.write("- M.Tech in Information Technology, Sathyabama University, Chennai, 2010")
     st.write("- B.Tech in Information Technology, Maharaja Engineering College, Coimbatore, 2007")
+    st.divider()
+    st.subheader("Education Journey")
+    e1, e2, e3 = st.columns(3)
+    e1.markdown("## 2007"); e1.success("B.Tech\n\nInformation Technology\n\nMaharaja Engineering College, Coimbatore")
+    e2.markdown("## 2010"); e2.info("M.Tech\n\nInformation Technology\n\nSathyabama University, Chennai")
+    e3.markdown("## 2020"); e3.warning("PhD\n\nInformation and Communication Engineering\n\nAnna University, Chennai")
+    st.write("2007 B.Tech  >>>  2010 M.Tech  >>>  2020 PhD")
+    st.progress(100)
+    st.success("13 Years Education Journey: B.Tech to PhD")
 elif page == "Experience":
     st.header("Experience")
     st.write("- Total Experience: 17 years")
@@ -101,6 +114,12 @@ elif page == "Experience":
     st.write("- Assistant Professor, Knowledge Institute of Technology, Salem, TN, India, 2011 to 2017")
     st.write("- Assistant Professor, Jayalakshmi Institute of Technology, Dharmapuri, TN, India, 2010 to 2011")
     st.write("- Subjects Handled: Data Science, Machine Learning, Cognitive Computing, Theory of Computation, Design Thinking and Innovation (DTI), Conversational AI and Chatbot Development")
+    st.divider()
+    st.subheader("Experience Timeline: 2010 to 2026")
+    data = [("2010 - 2011", "Jayalakshmi Institute of Technology, Dharmapuri", "Assistant Professor, PRO", 10), ("2011 - 2017", "Knowledge Institute of Technology, Salem", "Assistant Professor, Head of Big Data and Data Science CoE", 35), ("2017 - 2021", "Dhirajlal Gandhi College of Technology, Salem", "Assistant Professor, Head of IIPC, Data Science Research Lab", 60), ("2021 - Present", "KL University, Andhra Pradesh", "Associate Professor", 85), ("2022 - 2026", "KL University Leadership Roles", "Deputy Director, Professor Incharge, Head of Data Science Research Group", 100)]
+    for year, place, role, val in data:
+        st.subheader(year); st.write(f"**{place}**"); st.write(role); st.progress(val); st.write("?")
+    st.success("2026: Associate Professor with 17 years experience, 60 Scopus publications, Agentic AI project developer")
 elif page == "Research":
     st.header("Research Areas")
     st.write("- Machine Learning")
@@ -108,6 +127,10 @@ elif page == "Research":
     st.write("- Data Science")
     st.write("- Big Data Analytics")
     st.write("- Artificial Intelligence")
+    st.divider()
+    st.subheader("Skills Chart")
+    st.bar_chart({"Machine Learning": 95, "Deep Learning": 90, "Data Science": 92, "Big Data Analytics": 85, "Artificial Intelligence": 94, "Conversational AI": 88})
+    st.success("Core strength: Machine Learning, Artificial Intelligence and Data Science")
 elif page == "Publications":
     st.header("Publications")
     st.write("- Total Publications: 60")
@@ -116,6 +139,12 @@ elif page == "Publications":
     st.write("- Google Scholar Citations: 566")
     st.write("- h-index: 12")
     st.write("- i10-index: 20")
+    st.divider()
+    st.subheader("Publications Chart")
+    st.bar_chart({"Total Publications": 60, "Scopus Indexed": 60, "SCI / SCIE": 15})
+    st.subheader("Citation Metrics Chart")
+    st.bar_chart({"Google Scholar Citations": 566, "h-index": 12, "i10-index": 20})
+    st.success("60 Scopus publications with 566 citations shows strong research impact")
 elif page == "Contact":
     st.header("Contact")
     st.write("**Name:** Dr. S. S. Aravinth")
@@ -187,3 +216,22 @@ elif page == "Certifications":
     st.write("- Deep Learning - NVIDIA DLI")
     st.write("- Cyber Security - CISCO")
     st.write("- AI - TCS and IBM")
+elif page == "Experience Timeline":
+    st.header("Experience Timeline: 2010 to 2026")
+    st.write("17 Years Teaching and Academic Leadership Journey")
+    data = [
+        ("2010 - 2011", "Jayalakshmi Institute of Technology, Dharmapuri", "Assistant Professor, PRO", 10),
+        ("2011 - 2017", "Knowledge Institute of Technology, Salem", "Assistant Professor, Head of Big Data and Data Science CoE", 35),
+        ("2017 - 2021", "Dhirajlal Gandhi College of Technology, Salem", "Assistant Professor, Head of IIPC, Data Science Research Lab", 60),
+        ("2021 - Present", "KL University, Andhra Pradesh", "Associate Professor", 85),
+        ("2022 - 2026", "KL University Leadership Roles", "Deputy Director, Professor Incharge, Head of Data Science Research Group", 100),
+    ]
+    for year, place, role, val in data:
+        st.subheader(year)
+        st.write(f"**{place}**")
+        st.write(role)
+        st.progress(val)
+        st.write("?")
+    st.success("2026: Associate Professor with 17 years experience, 60 Scopus publications, Agentic AI project developer")
+
+
