@@ -14,7 +14,8 @@ if os.path.exists("kl_logo.png"): st.sidebar.image("kl_logo.png", width=140)
 def router_agent(q):
     q = q.lower()
     if "education" in q or "qualification" in q or "phd" in q: return "Profile Agent", "education", 95
-    if "experience" in q or "subject" in q or "teach" in q: return "Profile Agent", "experience", 95
+    if "subject" in q or "teach" in q: return "Profile Agent", "subjects", 95
+    if "experience" in q: return "Profile Agent", "experience", 95
     if "research" in q: return "Research Agent", "research", 95
     if "publication" in q or "citation" in q or "h-index" in q: return "Research Agent", "publications", 95
     if "project" in q: return "Project Agent", "projects", 90
@@ -116,7 +117,8 @@ elif page == "Ask Recruiter Assistant":
         st.info(f"Agent Trace: Router Agent -> {agent} | Intent: {intent} | Confidence: {conf}%")
         st.write("Critic Agent: Answer checked from profile data only.")
         if intent == "education": st.success(section("EDUCATION"))
-        elif intent == "experience": st.success(section("TEACHING EXPERIENCE"))
+        elif intent == "subjects": st.success("Subjects Handled:\n\n1. Data Science\n\n2. Machine Learning\n\n3. Cognitive Computing\n\n4. Theory of Computation\n\n5. Design Thinking and Innovation (DTI)\n\n6. Conversational AI and Chatbot Development")
+        elif intent == "experience": st.success("Total Experience: 17 years\nAssociate Professor, KL University, 2021 to Present\nAssistant Professor, Dhirajlal Gandhi College of Technology, Salem, 2017 to 2021\nAssistant Professor, Knowledge Institute of Technology, Salem, 2011 to 2017\nAssistant Professor, Jayalakshmi Institute of Technology, Dharmapuri, 2010 to 2011\nSubjects Handled: Data Science, Machine Learning, Cognitive Computing, Theory of Computation, Design Thinking and Innovation (DTI), Conversational AI and Chatbot Development")
         elif intent == "research": st.success("Machine Learning, Deep Learning, Data Science, Big Data Analytics, Artificial Intelligence")
         elif intent == "publications": st.success(section("PUBLICATIONS"))
         elif intent == "projects": st.success("1. Smart Student Doubt Assistant Using Conversational AI\n2. Machine Learning Based Student Performance Prediction System\n3. Deep Learning Model for Early Disease Detection\n4. Big Data Analytics Dashboard for Academic Data\n5. AI Based Faculty Portfolio and Recruiter Assistant")
