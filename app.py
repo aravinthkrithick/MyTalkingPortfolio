@@ -23,9 +23,18 @@ if page == "Home":
     st.divider(); st.subheader("Ask Recruiter Assistant")
     hq = st.text_input("Ask about education, experience, subjects, research, publications, projects, skills", key="home_q")
     if st.button("Ask", key="home_ask"):
+        ans = ""
+        if "education" in hq.lower() or "qualification" in hq.lower() or "phd" in hq.lower(): ans = section("EDUCATION")
+        elif "experience" in hq.lower() or "teach" in hq.lower() or "subject" in hq.lower(): ans = section("TEACHING EXPERIENCE")
+        elif "research" in hq.lower(): ans = section("RESEARCH AREAS")
+        elif "publication" in hq.lower() or "citation" in hq.lower() or "h-index" in hq.lower(): ans = section("PUBLICATIONS")
+        elif "project" in hq.lower(): ans = section("PROJECTS")
+        elif "skill" in hq.lower(): ans = section("SKILLS")
+        elif "contact" in hq.lower(): ans = section("CONTACT")
         words = [w for w in hq.lower().split() if len(w) > 3]
         lines = [l for l in profile.splitlines() if any(w in l.lower() for w in words)]
-        if "hire" in hq.lower() or "why" in hq.lower(): st.success("Dr. S. S. Aravinth brings 17 years of teaching experience, PhD qualification, and expertise in AI, ML, Deep Learning and Conversational AI.")
+        if ans: st.success(ans)
+        elif "hire" in hq.lower() or "why" in hq.lower(): st.success("Dr. S. S. Aravinth brings 17 years of teaching experience, PhD qualification, and expertise in AI, ML, Deep Learning and Conversational AI.")
         elif lines:
             for l in lines[:8]: st.write(l)
         else: st.warning("I do not have confirmed information in profile data. Please contact directly.")
