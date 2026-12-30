@@ -1,0 +1,39 @@
+NAME: Dr. S. S. Aravinth
+DESIGNATION: Associate Professor
+DEPARTMENT: Department of Computer Science and Engineering
+INSTITUTION: KL University, Andhra Pradesh, India
+
+EDUCATION:
+- PhD:
+- M.Tech / M.E:
+- B.Tech / B.E:
+
+TEACHING EXPERIENCE:
+- Total Experience: 17 years
+- Subjects Handled: Artificial Intelligence, Machine Learning, Deep Learning, Conversational AI and Chatbot Development
+
+RESEARCH AREAS:
+- Conversational AI
+- Agentic AI Systems
+- Chatbot Development
+- AI Evaluation and Guardrail Testing
+
+PUBLICATIONS:
+- 
+
+BOOKS:
+- Digital Twins and Smart Systems Powered by Sensor-IoT Integration
+
+PROJECTS:
+- Ask Dr. S. S. Aravinth - Conversational AI and Chatbot Development
+
+SKILLS:
+- AI / ML Teaching
+- Agentic AI Evaluation
+- Tool-Use Auditing
+- Guardrail Testing
+
+CONTACT:
+- Email:
+- LinkedIn:
+- Location: Andhra Pradesh, India
